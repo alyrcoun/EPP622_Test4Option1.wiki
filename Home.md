@@ -1,5 +1,6 @@
 Welcome to the EPP622_Test4Option1: RNA Sequencing wiki!
 
+### Step 1: Project Setup and `fastqc`
 Project Setup
 ```
 # Make a directory for this project in ISAAC.
@@ -49,3 +50,26 @@ fastqc --outdir ./fastqc_output -t 4 /lustre/isaac24/proj/UTK0505/module4_rnaseq
 
 # Summarize with multiqc
 multiqc ./fastqc_output
+```
+Save, exit nano, submit:
+```
+sbatch 01_fastqc.qsh
+```
+Check the queue for progress:
+```
+squeue -u alyrcoun
+```
+This job took about 15 minutes.
+Once done, secure copy the files to your laptop and view the results!
+```
+# Open a new terminal to transfer the `.html` files from the cluster to your local directory
+scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/rnaseq/01_fastqc/*.html .
+# Copy the multiqc report
+scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/rnaseq/01_fastqc/multiqc_report.html .
+```
+
+File path after `scp` to my laptop:
+```
+/mnt/c/Users/alyrcoun/epp_622/test4/multiqc_report.html
+```
+
