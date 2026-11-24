@@ -67,7 +67,6 @@ scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/r
 # Copy the multiqc report
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/rnaseq/01_fastqc/multiqc_report.html .
 ```
-
 File path after `scp` to my laptop:
 ```
 /mnt/c/Users/alyrcoun/epp_622/test4/multiqc_report.html
