@@ -14,7 +14,7 @@ mkdir 01_fastqc
 cd 01_fastqc
 ```
 
-Make sure you have the software installed:
+Make sure the right software is installed:
 ```
 conda create -n rnaseq multiqc fastqc star
 conda activate rnaseq
