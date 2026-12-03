@@ -94,7 +94,7 @@ File path after `scp` to my laptop:
 ```
 
 
-#### MultiQC report results
+#### MultiQC Results and Summary
 Note: There is only a `MultiQC` report for raw reads as they did not need trimming. 
 ```
 Mean Quality Scores: Q39-40 across all 150 bp
@@ -105,6 +105,14 @@ Overrepresented sequences: less than 1% in all 12 shows us that there is no rRNA
 Adapter Content: less than 0.1% means trimming is not needed.
 ```
 
+| Sample | Read pairs | Total reads | Read length | %GC | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| Col_0h_rep1 | 26.0 M | 52.0 M | 150 bp | 46.0 | Pass |
+| Col_0h_rep2 | 26.4 M | 52.8 M | 150 bp | 46.0 | Pass |
+| Col_0h_rep3 | 24.9 M | 49.8 M | 150 bp | 46.0 | Pass |
+| Col_3h_rep1 | 26.9 M | 53.8 M | 150 bp | 46.0 | Pass |
+| Col_3h_rep2 | 28.5 M | 57.0 M | 150 bp | 46.0 | Pass |
+| Col_3h_rep3 | 25.1 M | 50.2 M | 150 bp | 46.0 | Pass |
 
 
 
