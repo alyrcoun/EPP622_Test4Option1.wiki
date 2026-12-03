@@ -18,11 +18,6 @@ mkdir -p 01_fastqc 02_star 03_featureCounts 04_deseq2 05_go logs
 # Open the first subdirectory
 cd 01_fastqc
 ```
-Optional:
-```
-# Set up all subdirectories in one step
-mkdir -p 01_fastqc 02_star 03_featureCounts 04_deseq2 05_go logs
-
 Make sure the right software is installed:
 ```
 conda create -n rnaseq multiqc fastqc star
