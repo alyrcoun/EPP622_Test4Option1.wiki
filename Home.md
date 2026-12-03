@@ -92,14 +92,14 @@ Overrepresented sequences: less than 1% in all 12 shows us that there is no rRNA
 Adapter Content: less than 0.1% means trimming is not needed.
 
 Sample metadata table:
-| Sample ID | BioProject | Genotype | Treatment | Timepoint | Rep | Layout | Read pairs |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Col_0h_rep1 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 1 | PE 150 bp | 26.0 M |
-| Col_0h_rep2 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 2 | PE 150 bp | 26.4 M |
-| Col_0h_rep3 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 3 | PE 150 bp | 24.9 M |
-| Col_3h_rep1 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 1 | PE 150 bp | 26.9 M |
-| Col_3h_rep2 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 2 | PE 150 bp | 28.5 M |
-| Col_3h_rep3 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 3 | PE 150 bp | 25.1 M |
+| Sample ID | BioProject | Genotype | Treatment | Timepoint | Rep | 
+| --- | --- | --- | --- | --- | --- | --- |
+| Col_0h_rep1 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 1 |
+| Col_0h_rep2 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 2 | 
+| Col_0h_rep3 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 3 | 
+| Col_3h_rep1 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 1 | 
+| Col_3h_rep2 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 2 | 
+| Col_3h_rep3 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 3 | 
 
 
 
