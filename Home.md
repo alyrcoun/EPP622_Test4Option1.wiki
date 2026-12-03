@@ -79,6 +79,16 @@ File path after `scp` to my laptop:
 
 #### MultiQC report results
 Note: There is only a `MultiQC` report for raw reads as they did not need trimming. 
+Sample metadata table:
+| Sample ID | BioProject | Genotype | Treatment | Timepoint | Rep | Layout | Read pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Col_0h_rep1 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 1 | PE 150 bp | 26.0 M |
+| Col_0h_rep2 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 2 | PE 150 bp | 26.4 M |
+| Col_0h_rep3 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 3 | PE 150 bp | 24.9 M |
+| Col_3h_rep1 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 1 | PE 150 bp | 26.9 M |
+| Col_3h_rep2 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 2 | PE 150 bp | 28.5 M |
+| Col_3h_rep3 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 3 | PE 150 bp | 25.1 M |
+
 ```
 Mean Quality Scores: Q39-40 across all 150 bp
 Per Sequence Quality Scores: Q38-40 so no filtering required
