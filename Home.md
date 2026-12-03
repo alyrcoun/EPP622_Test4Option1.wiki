@@ -1,7 +1,9 @@
 ## Welcome to the EPP622_Test4Option1: RNA Sequencing wiki!
 
 **Dataset:** *Arabidopsis thaliana* Col-0, cold stress time course (0 h vs 3 h)
+
 **Source paper:** Ding Y., Yang H., Wu S., Fu D., Li M., Gong Z., Yang S. (2022) *CPK28-NLP7 module integrates cold-induced Ca²⁺ signal and transcriptional reprogramming in Arabidopsis.* **Sci. Adv. 8(26): eabn7901.** DOI: [10.1126/sciadv.abn7901](https://doi.org/10.1126/sciadv.abn7901)
+
 **Data accession:** NCBI BioProject **PRJNA815365** (RNA-seq + ChIP-seq)
 
 Sample metadata table:
