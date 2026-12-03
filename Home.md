@@ -93,7 +93,7 @@ Adapter Content: less than 0.1% means trimming is not needed.
 
 Sample metadata table:
 | Sample ID | BioProject | Genotype | Treatment | Timepoint | Rep | 
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | Col_0h_rep1 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 1 |
 | Col_0h_rep2 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 2 | 
 | Col_0h_rep3 | PRJNA815365 | Col-0 (WT) | Control, no cold | 0 h | 3 | 
