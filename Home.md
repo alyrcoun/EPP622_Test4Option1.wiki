@@ -77,7 +77,7 @@ File path after `scp` to my laptop:
 ```
 
 
-#### MultiQC report results
+##### MultiQC report results
 Note: There is only a `MultiQC` report for raw reads as they did not need trimming. 
 Sample metadata table:
 | Sample ID | BioProject | Genotype | Treatment | Timepoint | Rep | Layout | Read pairs |
