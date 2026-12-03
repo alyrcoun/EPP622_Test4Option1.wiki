@@ -72,3 +72,5 @@ File path after `scp` to my laptop:
 /mnt/c/Users/alyrcoun/epp_622/test4/multiqc_report.html
 ```
 Note: There is only a `MultiQC` report for raw reads as they did not need trimming. 
+
+Output:
