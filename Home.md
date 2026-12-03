@@ -1,7 +1,6 @@
 Welcome to the EPP622_Test4Option1: RNA Sequencing wiki!
 
 ### Step 1: Project Setup and Quality Check
-Project Setup
 ```
 # Make a directory for this project in ISAAC.
 cd /lustre/isaac24/proj/UTK0505/epp_622
