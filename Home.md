@@ -79,14 +79,18 @@ File path after `scp` to my laptop:
 
 #### MultiQC report results
 Note: There is only a `MultiQC` report for raw reads as they did not need trimming. 
+Mean Quality Scores: Q39-40 across all 150 bp
 
-##### Mean Quality Scores: Q39-40 across all 150 bp
-##### Per Sequence Quality Scores: Q38-40 so no filtering required
-##### Per Sequence GC: Single peak at 46%. No contamination
-##### Per Base N: 0 so no failed basecalls
-##### Overrepresented sequences: less than 1% in all 12 shows us that there is no rRNA carryover or adapter dimer
-##### Adapter Content: less than 0.1% means trimming is not needed.
-```
+Per Sequence Quality Scores: Q38-40 so no filtering required
+
+Per Sequence GC: Single peak at 46%. No contamination
+
+Per Base N: 0 so no failed basecalls
+
+Overrepresented sequences: less than 1% in all 12 shows us that there is no rRNA carryover or adapter dimer
+
+Adapter Content: less than 0.1% means trimming is not needed.
+
 Sample metadata table:
 | Sample ID | BioProject | Genotype | Treatment | Timepoint | Rep | Layout | Read pairs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
