@@ -153,11 +153,36 @@ scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/t
 # Copy the multiqc report
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/multiqc_report.html .
 
-# File path after copying to laptop
-/mnt/c/Users/alyrcoun/epp_622/test4/02_multiqc_report.html
+
+### Results, Summary, & Evaluation
+Alignment & Mapping Summary Table (`STAR` + `Samtools MultiQC`)
+
+| Sample ID | Condition | STAR Total Read Pairs | Samtools Total Seqs (Mapped) | % Properly Paired | Overall % Aligned (STAR) | % Uniquely Aligned (STAR) | % Multimapped (STAR) | % Unmapped (STAR) | Avg Mapped Length | Annotated Splices | Mismatch Rate |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Col_0h_rep1` | Control (0h, 22°C) | 26.0 M | 51.1 M | 100.0% | 98.5% | 97.4% | 1.1% | 1.5% | 287.2 bp | 25.2 M | 0.2% |
+| `Col_0h_rep2` | Control (0h, 22°C) | 26.4 M | 51.9 M | 100.0% | 98.4% | 97.3% | 1.1% | 1.6% | 287.7 bp | 25.5 M | 0.1% |
+| `Col_0h_rep3` | Control (0h, 22°C) | 24.9 M | 48.9 M | 100.0% | 98.4% | 97.3% | 1.1% | 1.6% | 287.8 bp | 24.0 M | 0.2% |
+| `Col_3h_rep1` | Cold Stress (3h, 4°C) | 26.9 M | 52.9 M | 100.0% | 98.4% | 97.3% | 1.1% | 1.6% | 287.1 bp | 24.7 M | 0.2% |
+| `Col_3h_rep2` | Cold Stress (3h, 4°C) | 28.5 M | 56.1 M | 100.0% | 98.5% | 97.5% | 1.0% | 1.5% | 288.5 bp | 26.5 M | 0.2% |
+| `Col_3h_rep3` | Cold Stress (3h, 4°C) | 25.1 M | 49.3 M | 100.0% | 98.4% | 97.3% | 1.1% | 1.6% | 287.5 bp | 23.0 M | 0.2% |
+
+### Mapping QC Evaluation (Notes for Reflection Question 2)
+* **High Unique Mapping:** Across all six samples, **97.3%–97.5%** of read pairs aligned uniquely to a single locus in the *Arabidopsis* TAIR10.1 genome, with **100.0%** of mapped pairs aligning in proper orientation and an insert size distribution peaking cleanly at ~190–200 bp.
+* **Low Multimapping & Unmapped Fractions:** Only **1.0%–1.1%** of reads mapped to multiple loci (typical of conserved gene families or repetitive sequences) and **1.5%–1.6%** failed to map, with a negligible mismatch rate (**0.1%–0.2%**).
+* **No Red Flags:** Because unique mapping far exceeds the standard RNA-Seq quality benchmark (>80–85%), mismatch rates are <0.5%, and high numbers of reads span annotated splice junctions (23.0–26.5 M per sample), there is no evidence of genomic DNA contamination, sample swaps, or poor sequencing quality.
+
+
+
+### Input & Output Paths
+* **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star`
+* **STAR Genome Index:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/Star_index` (built from `TAIR10.1` reference genome and `genomic_modified.gff`, `--sjdbOverhang 149`)
+* **Sorted BAM Files:**
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep1Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep2Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep3Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_3h_rep1Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_3h_rep2Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_3h_rep3Aligned.sortedByCoord.out.bam`
+* **Samtools Stats Files:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/*.stats.txt`
+* **Alignment MultiQC Report:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/multiqc_report.html`
 ```
-
-
-#### MultiQC Results Summary
-All samples aligned cleanly with 0.00% error rates.
-Nearly every read matched the Arabidopsis genome, and 97.3%–97.5% mapped to one single, exact gene location. Only ~1.1% mapped to multiple places (usually repetitive DNA or gene families), and only ~1.5% didn't map at all. For RNA-Seq, anything above 80–85% unique alignment is great—97%+ is textbook quality.
