@@ -259,4 +259,7 @@ Save, exit nano, submit, and check queue:
 sbatch samtools_stats.qsh
 squeue -u alyrcoun
 ```
-
+Combine the STAR logs and `samtools stats` in this folder into one MultiQC report
+```
+multiqc .
+```
