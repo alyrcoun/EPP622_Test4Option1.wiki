@@ -174,18 +174,6 @@ ggsave("04_volcano_plot.png", volcano_plot, width = 8, height = 7, dpi = 300)
 png("05_CBF3_counts_plot.png", width = 1600, height = 1400, res = 300)
 plotCounts(dds, gene = "gene-AT4G25480", intgroup = "time", main = "CBF3 (AT4G25480) Normalized Counts")
 dev.off()
-# ----------------------------------------------------------------------------------
-# Plot F: Heatmap of Top 20 Significant DEGs (by padj and |log2FoldChange|)
-# Grab the gene IDs of the top 20 most significant genes
-top20_genes <- rownames(res_sig)[1:20]
-# Pull their transformed expression values and subtract each gene's average so colors show relative high vs. low expression
-mat <- assay(vsd)[top20_genes, ]
-mat <- mat - rowMeans(mat)
-# Open a PNG file, draw a clustered heatmap of those top 20 genes across all 6 samples and save
-png("06_top20_heatmap.png", width = 1800, height = 2200, res = 300)
-pheatmap(mat, cluster_rows = TRUE, show_rownames = TRUE, cluster_cols = TRUE,
-         main = "Top 20 Significant Cold-Responsive Genes (VST)")
-dev.off()
 
 ################################################################################
 # PART 4: Check COR & CBF Cold-Response Genes in Top 200 DEGs (Reflection Q1)
