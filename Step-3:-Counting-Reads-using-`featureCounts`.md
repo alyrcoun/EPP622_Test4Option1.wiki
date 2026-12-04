@@ -101,6 +101,9 @@ Col_3h_rep3	50161293	48247435	0	0	0	0	0	0	0	1418732	0	0	362385	0	132741	96.18459
 | `Col_3h_rep2` | Cold Stress (3h, 4°C) | 96.50% | 2.52% | 0.72% | 0.26% |
 | `Col_3h_rep3` | Cold Stress (3h, 4°C) | 96.18% | 2.83% | 0.72% | 0.26% |
 
+Interpretation Notes:
+~96.2%–96.5% of reads were successfully assigned to genes, which is very high and confirms clean mRNA data
+
 
 
 ## Paths & Output Files
