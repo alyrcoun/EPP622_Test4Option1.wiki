@@ -96,7 +96,7 @@ stopifnot(all(samples$sample_id == colnames(count_matrix)))
 samples
 
 ################################################################################
-**PART 2:** Run DESeq2 Differential Expression (3h Cold vs. 0h Control)
+# PART 2: Run DESeq2 Differential Expression (3h Cold vs. 0h Control)
 ################################################################################
 
 # Package count table, sample metadata, and experimental formula (~ time) into a single DESeq2 object
@@ -176,6 +176,7 @@ png("05_CBF3_counts_plot.png", width = 1600, height = 1400, res = 300)
 plotCounts(dds, gene = "gene-AT4G25480", intgroup = "time", main = "CBF3 (AT4G25480) Normalized Counts")
 dev.off()
 
+----------------------------------------------------------------------------------
 # Plot F: Heatmap of Top 20 Significant DEGs (by padj and |log2FoldChange|)
 # Grab the gene IDs of the top 20 most significant genes
 top20_genes <- rownames(res_sig)[1:20]
@@ -218,4 +219,9 @@ print(cor_cbf_hits)
 
 # Save those COR/CBF results to a separate CSV file for easy reference
 write.csv(cor_cbf_hits, file = "top200_COR_CBF_genes.csv")
+```
+
+Run this in local terminal when R script finishes running:
+```
+scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/*.png .
 ```
