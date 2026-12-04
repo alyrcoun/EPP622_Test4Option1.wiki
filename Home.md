@@ -117,13 +117,13 @@ Adapter Content: less than 0.1% means trimming is not needed.
 
 
 
-### Step 2: Alignment & Mapping Statistics
+### Step 2: Genome Indexing, Alignment, and Mapping
 
-Get back to `02_star` folder
+Find your way back to `02_star` folder
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/rnaseq/02_star
 ```
-Make an index for the reference genome with `STAR`
+#### Part 1: Build an index for the reference genome with `STAR`
 ```
 # Create a slurm script in nano
 nano star_index.qsh
@@ -143,11 +143,13 @@ nano star_index.qsh
 eval "$(conda shell.bash hook)"
 conda activate rnaseq
 
+# Make a folder to hold the STAR genome index files
 mkdir -p star_index
 
+# Build a searchable map of the reference genome and gene locations
 STAR \
 --runMode genomeGenerate \
---genomeDir ./Star_index \
+--genomeDir ./star_index \
 --genomeFastaFiles /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/GCA_000001735.2_TAIR10.1_genomic.fna \
 --runThreadN 8 \
 --genomeSAindexNbases 12 \
@@ -157,19 +159,17 @@ STAR \
 --sjdbGTFtagExonParentGeneName locus_tag \
 --sjdbOverhang 149
 ```
-Save, exit nano, submit:
+Save, exit nano, submit, and check the queue:
 ```
 sbatch star_index.qsh
-```
-Check the queue for progress:
-```
 squeue -u alyrcoun
 ```
 This job took about 2 minutes.
 
-Run the mapping after that's completed.  Asking for 64Gb for mapping.
+
+#### Part 2: Aligning reads of each sample to the index
 ```
-# You can write a nano script for this job
+# Write a nano script for this job
 nano star.qsh
 #!/bin/bash
 #SBATCH --job-name star
@@ -202,20 +202,28 @@ do
     echo "$R1 $R2 $SAMPLE"
 
     STAR \
-     --genomeDir ./Star_index \
+     --genomeDir ./star_index \
      --readFilesIn $R1 $R2 \
      --readFilesCommand zcat \
      --outFileNamePrefix ${SAMPLE}. \
      --outSAMtype BAM SortedByCoordinate \
      --runThreadN 8 \
      --outTmpDir ./tmp_${SAMPLE}
+   
+    # Index BAMs and generate samtools stats
+# Combine STAR Log.final.out and samtools stats into one MultiQC report
+multiqc . -o ./multiqc_mapping
 
 done
 ```
+ Now it's time for mapping!  generate `samtools stats` and `MultiQC` 
 Save, exit, and submit:
 ```
 sbatch star.qsh
 # Check the queue
 squeue - u alyrcoun
 ```
+This ended up taking about 40 minutes.
+
+Once that's finished running, map stats per sample in *.Log.final.out and count stats in *.ReadsPerGene.out.tab. using  
 ```
