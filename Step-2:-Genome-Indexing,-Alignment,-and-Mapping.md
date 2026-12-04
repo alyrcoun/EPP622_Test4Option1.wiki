@@ -2,7 +2,7 @@
 
 Find your way back to `02_star` folder
 ```
-cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/rnaseq/02_star
+cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star
 ```
 ### Part 1: Build an index for the reference genome with `STAR`
 ```
@@ -82,7 +82,7 @@ do
 
     echo "$R1 $R2 $SAMPLE"
     
-    $ Line up the paired reads against the genome index and save sorted BAM file
+    # Line up the paired reads against the genome index and save sorted BAM file
     STAR \
      --genomeDir ./star_index \
      --readFilesIn $R1 $R2 \
@@ -96,7 +96,7 @@ done
 Save, exit nano, submit, and check queue:
 ```
 sbatch star.qsh
-squeue - u alyrcoun
+squeue -u alyrcoun
 ```
 This ended up taking about 40 minutes.
 
@@ -154,6 +154,7 @@ scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/t
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/multiqc_report.html .
 ```
 
+
 ### Results, Summary, & Evaluation
 Alignment & Mapping Summary Table (`STAR` + `Samtools MultiQC`)
 
@@ -171,13 +172,10 @@ Alignment & Mapping Summary Table (`STAR` + `Samtools MultiQC`)
 * **Low Error & Multimapping:** Only 1.0%–1.1% of reads multimapped which could be due to repeats. Only 1.5%–1.6% were unmapped and there were extremely low mismatch/error rates (0.1%–0.2% in STAR; 0.00% in Samtools).
 * **Pairing & Splicing:** 100.0% of mapped pairs aligned in the right orientations. Insert sizes peaked around ~190–200 bp. Around 23.0–26.5 M reads per sample crossed annotated splice junctions which tells us there was no genomic DNA contaminations in mRNA sequencing.
 
-### Reflection for Question 2 
-Across all six samples, 97.3%–97.5% of read pairs mapped uniquely to the *Arabidopsis* TAIR10.1 reference genome, while only 1.0%–1.1% multimapped and 1.5%–1.6% remained unmapped. None of these numbers are red flags. In a typical RNA-Seq experiment, unique alignment rates above 80–85% indicate a clean run, and high unmapped or multimapping rates would point to issues like cross-species contamination, adapter carryover, or poor sequencing quality. Here, the low mismatch rate (0.1%–0.2%), 100.0% proper pairing, and 23.0–26.5 M spliced reads per sample confirm high-quality mRNA libraries with no signs of genomic DNA contamination or sample mix-ups.
-
 
 ### Input & Output Paths
 * **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star`
-* **STAR Genome Index:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/Star_index` (built from `TAIR10.1` reference genome and `genomic_modified.gff`, `--sjdbOverhang 149`)
+* **STAR Genome Index:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/star_index` 
 * **Sorted BAM Files:**
   * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep1Aligned.sortedByCoord.out.bam`
   * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep2Aligned.sortedByCoord.out.bam`
