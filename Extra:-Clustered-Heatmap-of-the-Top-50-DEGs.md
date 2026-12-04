@@ -5,3 +5,8 @@ Here is a clustered heatmap of the top 50 differentially expressed genes (06_top
 ![alt](url)
 <img width="1800" height="2200" alt="06_top50_heatmap" src="https://github.com/user-attachments/assets/111fedc8-317a-445d-841f-2948fee0d370" />
 
+**Interpretation Notes:**
+* Samples group together by treatment. All 3h cold reps cluster together on the left and all 0h control reps cluster together on the right. The cold treatment is what caused the changes in expression of the genes, not random differences between reps.
+
+
+
