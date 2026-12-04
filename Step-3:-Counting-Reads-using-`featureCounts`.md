@@ -71,9 +71,6 @@ scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/t
 
 # Copy the multiqc report
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts/multiqc_report.html .
-
-# File path after copying to laptop
-/mnt/c/Users/alyrcoun/epp_622/test4/03_multiqc_report.html
 ```
 
 
@@ -106,9 +103,8 @@ Col_3h_rep3	50161293	48247435	0	0	0	0	0	0	0	1418732	0	0	362385	0	132741	96.18459
 
 
 
-
 ## Paths & Output Files
 * **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts`
-* **Gene Count Files:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts/*.counts.txt`
-* **Summary Files:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts/*.counts.txt.summary`
+* **Gene Count Files:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts/*..counts.txt`
+* **Summary Files:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts/*..counts.txt.summary`
 * **featureCounts MultiQC Report:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts/multiqc_report.html`
