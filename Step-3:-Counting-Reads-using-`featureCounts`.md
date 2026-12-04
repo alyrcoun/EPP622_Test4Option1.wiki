@@ -1,4 +1,4 @@
-## Step 3: Count Reads per Gene
+## Count Reads per Gene
 
 Now that `STAR` has mapped reads to the reference genome, use `featureCounts` to turn those alignments into actual gene count numbers by comparing the mapped BAM files against the reference annotation file (`.gff`/`.gtf`) and counting how many reads landed on each gene. 
 
@@ -66,6 +66,7 @@ squeue -u alyrcoun
 Took 3 minutes.
 
 When that's done running, secure copy to your PC using a new terminal to transfer the `.html` files from the cluster to your local directory
+```
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts/*.html .
 
 # Copy the multiqc report
@@ -83,13 +84,13 @@ Run this if you want to view the MultiQC summary table in your terminal:
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts
 cat multiqc_data/multiqc_featurecounts.txt
 # You will get this output
-Sample  Total   Assigned        Unassigned_Unmapped     Unassigned_Read_Type    Unassigned_Singleton    Unassigned_MappingQuality  Unassigned_Chimera      Unassigned_FragmentLength       Unassigned_Duplicate    Unassigned_MultiMapping Unassigned_Secondary       Unassigned_NonSplit     Unassigned_NoFeatures   Unassigned_Overlapping_Length   Unassigned_Ambiguity    percent_assigned
-Col_0h_rep1     51984785        50121985        0       0       0       0       0       0       0       1423029 0       0 296437   0       143334  96.41664383145954
-Col_0h_rep2     52787823        50917433        0       0       0       0       0       0       0       1428510 0       0 293529   0       148351  96.45677754129017
-Col_0h_rep3     49746632        47976867        0       0       0       0       0       0       0       1371563 0       0 264180   0       134022  96.44244257581096
-Col_3h_rep1     53781713        51823262        0       0       0       0       0       0       0       1431592 0       0 382630   0       144229  96.35851874037556
-Col_3h_rep2     56951896        54961394        0       0       0       0       0       0       0       1433007 0       0 407537   0       149958  96.50494164408504
-Col_3h_rep3     50161293        48247435        0       0       0       0       0       0       0       1418732 0       0 362385   0       132741  96.18459197214075
+Sample	Total	Assigned	Unassigned_Unmapped	Unassigned_Read_Type	Unassigned_Singleton	Unassigned_MappingQuality	Unassigned_Chimera	Unassigned_FragmentLength	Unassigned_Duplicate	Unassigned_MultiMapping	Unassigned_Secondary	Unassigned_NonSplit	Unassigned_NoFeatures	Unassigned_Overlapping_Length	Unassigned_Ambiguity	percent_assigned
+Col_0h_rep1	51984785	50121985	0	0	0	0	0	0	0	1423029	0	0	296437	0	143334	96.41664383145954
+Col_0h_rep2	52787823	50917433	0	0	0	0	0	0	0	1428510	0	0	293529	0	148351	96.45677754129017
+Col_0h_rep3	49746632	47976867	0	0	0	0	0	0	0	1371563	0	0	264180	0	134022	96.44244257581096
+Col_3h_rep1	53781713	51823262	0	0	0	0	0	0	0	1431592	0	0	382630	0	144229	96.35851874037556
+Col_3h_rep2	56951896	54961394	0	0	0	0	0	0	0	1433007	0	0	407537	0	149958	96.50494164408504
+Col_3h_rep3	50161293	48247435	0	0	0	0	0	0	0	1418732	0	0	362385	0	132741	96.18459197214075
 ```
 
 
