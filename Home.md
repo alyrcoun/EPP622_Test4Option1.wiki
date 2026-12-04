@@ -16,10 +16,3 @@ Sample metadata table:
 | Col_3h_rep2 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 2 | 
 | Col_3h_rep3 | PRJNA815365 | Col-0 (WT) | Cold, 4 °C | 3 h | 3 | 
 
-
-
-
-
-### Step 3: Count Reads per Gene
-
-Use `featureCounts` to count how many reads landed on each gene
