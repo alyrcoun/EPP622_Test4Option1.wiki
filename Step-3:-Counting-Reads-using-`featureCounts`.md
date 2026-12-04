@@ -94,15 +94,15 @@ Col_3h_rep3	50161293	48247435	0	0	0	0	0	0	0	1418732	0	0	362385	0	132741	96.18459
 ```
 
 
-Summary Table 
-Sample ID | Condition | % Assigned to Genes
--- | -- | --
-Col_0h_rep1 | Control (0h, 22°C) | 96.4%
-Col_0h_rep2 | Control (0h, 22°C) | 96.5%
-Col_0h_rep3 | Control (0h, 22°C) | 96.4%
-Col_3h_rep1 | Cold Stress (3h, 4°C) | 96.4%
-Col_3h_rep2 | Cold Stress (3h, 4°C) | 96.5%
-Col_3h_rep3 | Cold Stress (3h, 4°C) | 96.2%
+### Summary Table 
+| Sample ID | Condition | Assigned | Unassigned: Multimapping | Unassigned: No Features | Unassigned: Ambiguity |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `Col_0h_rep1` | Control (0h, 22°C) | 96.42% | 2.74% | 0.57% | 0.28% |
+| `Col_0h_rep2` | Control (0h, 22°C) | 96.46% | 2.71% | 0.56% | 0.28% |
+| `Col_0h_rep3` | Control (0h, 22°C) | 96.44% | 2.76% | 0.53% | 0.27% |
+| `Col_3h_rep1` | Cold Stress (3h, 4°C) | 96.36% | 2.66% | 0.71% | 0.27% |
+| `Col_3h_rep2` | Cold Stress (3h, 4°C) | 96.50% | 2.52% | 0.72% | 0.26% |
+| `Col_3h_rep3` | Cold Stress (3h, 4°C) | 96.18% | 2.83% | 0.72% | 0.26% |
 
 
 
