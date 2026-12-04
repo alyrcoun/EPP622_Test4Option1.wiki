@@ -64,4 +64,14 @@ Once the job is complete, you can `multiqc` the results
 ```
 multiqc .
 
+# Once done, secure copy to your PC using a new terminal to transfer the `.html` files from the cluster to your local directory
+scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/*.html .
 
+# Copy the multiqc report
+scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/multiqc_report.html .
+
+# File path after copying to laptop
+/mnt/c/Users/alyrcoun/epp_622/test4/04_multiqc_report.html
+```
+
+### MultiQC Results Summary
