@@ -224,3 +224,11 @@ Run this in local terminal when R script finishes running:
 ```
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/*.png .
 ```
+
+### Results Summary
+
+PCA Plot:
+
+<img width="1800" height="1500" alt="02_PCA_plot" src="https://github.com/user-attachments/assets/e226a516-1a10-4bea-84d0-0beb32230152" />
+
+
