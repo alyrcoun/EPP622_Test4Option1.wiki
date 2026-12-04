@@ -11,7 +11,7 @@ mkdir 01_fastqc
 Optional:
 ```
 # Set up all subdirectories in one step
-mkdir -p 01_fastqc 02_star 03_featureCounts 04_deseq2 logs
+mkdir -p 01_fastqc 02_star 03_featureCounts 04_deseq2 
 
 # Open the first subdirectory
 cd 01_fastqc
