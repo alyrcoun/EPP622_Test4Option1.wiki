@@ -224,11 +224,24 @@ Run this in local terminal when R script finishes running:
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/*.png .
 ```
 
-### Results Summary
+### Plots and Tables
 
 PCA Plot:
 ![alt](url)
 <img width="1800" height="1500" alt="02_PCA_plot" src="https://github.com/user-attachments/assets/e226a516-1a10-4bea-84d0-0beb32230152" />
 
-## File Paths:
-* **Working Directory**
+
+
+Volcano Plot:
+![alt](url)
+<img width="2400" height="2100" alt="04_volcano_plot" src="https://github.com/user-attachments/assets/3a8b7b8a-bd39-4339-8662-5dfbe761f133" />
+
+
+
+
+
+## Paths & Output Files
+* **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2`
+* **Combined Counts Matrix:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/combined_counts_matrix.csv`
+* **Full DE Results Table:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/star_featurecounts_results.csv`
+* **Significant DE Results Table:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/star_featurecounts_sig_results.csv`
