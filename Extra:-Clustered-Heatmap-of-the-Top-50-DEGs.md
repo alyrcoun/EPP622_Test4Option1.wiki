@@ -72,5 +72,5 @@ Samples group together by treatment. All 3h cold reps cluster together on the le
 
 AT1G04770 gene seen at the very top looks like an outlier because it drops from a higher expression at 0h to lower expression at 3h. This is most likely due to sorting by p-value so the top 50 list grabbed 49 genes that turned on and then this single gene that turned off putting it on its own branch with opposite colors.
 
-## Paths
+### Paths
 * **Clustered Heatmap:** /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/06_top50_heatmap.png
