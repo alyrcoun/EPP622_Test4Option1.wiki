@@ -56,8 +56,6 @@ count_files
 
 # Strip folder path and "..counts.txt" so only clean sample names remain (e.g., "Col_0h_rep1")
 sample_names <- gsub("\\.+counts\\.txt$", "", basename(count_files))
-
-# Print sample names just to verify they look right
 sample_names
 
 # Loop through each of the 6 files, skip the '#' header line, and grab ONLY the last column (the read counts)
@@ -78,9 +76,8 @@ rownames(count_matrix) <- rownames(read.table(count_files[1], header = TRUE, sep
 
 # Force every number in the table to be a whole integer for DESeq2
 count_matrix[] <- lapply(count_matrix, as.integer)
-# Preview the first 6 rows to make sure it looks right
+# Preview rows to make sure it looks right
 head(count_matrix)
-
 # Save the combined raw count table to a CSV file in 04_deseq2 folder
 write.csv(count_matrix, file = "combined_counts_matrix.csv")
 
@@ -99,7 +96,7 @@ stopifnot(all(samples$sample_id == colnames(count_matrix)))
 samples
 
 ################################################################################
-# PART 2: Run DESeq2 Differential Expression (3h Cold vs. 0h Control)
+**PART 2:** Run DESeq2 Differential Expression (3h Cold vs. 0h Control)
 ################################################################################
 
 # Package count table, sample metadata, and experimental formula (~ time) into a single DESeq2 object
