@@ -1,7 +1,7 @@
 ## Step 1: Project Setup and Quality Check
 ```
-# Make a directory for this project in ISAAC.
-cd /lustre/isaac24/proj/UTK0505/epp_622
+# Make a directory for this project after logging in to ISAAC on your terminal
+cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4
 mkdir rnaseq
 # Navigate to that directory
 cd rnaseq
@@ -11,7 +11,7 @@ mkdir 01_fastqc
 Optional:
 ```
 # Set up all subdirectories in one step
-mkdir -p 01_fastqc 02_star 03_featureCounts 04_deseq2 05_go logs
+mkdir -p 01_fastqc 02_star 03_featureCounts 04_deseq2 logs
 
 # Open the first subdirectory
 cd 01_fastqc
@@ -25,7 +25,7 @@ conda activate rnaseq
 Slurm it up! Use the isaac slurm system to run `fastqc` and `multiqc`:
 ```
 # Make sure you are in the right working directory
-/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/rnaseq/01_fastqc
+/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/01_fastqc
 # Create a slurm script in nano
 nano 01_fastqc.qsh
 # Write the following script
@@ -65,13 +65,14 @@ This job took about 15 minutes.
 Once done, secure copy the files to your laptop and view the results!
 ```
 # Open a new terminal to transfer the `.html` files from the cluster to your local directory
-scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/rnaseq/01_fastqc/*.html .
+scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/01_fastqc/*.html .
 # Copy the multiqc report
-scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/rnaseq/01_fastqc/multiqc_report.html .
+scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/01_fastqc/multiqc_report.html .
 ```
-File path after `scp` to my laptop:
+
+File path in ISAAC cluster:
 ```
-/mnt/c/Users/alyrcoun/epp_622/test4/01_multiqc_report.html
+/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/01_fastqc/multiqc_report.html
 ```
 
 
