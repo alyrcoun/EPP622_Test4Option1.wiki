@@ -22,7 +22,7 @@ cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2
 
 Run this R script (`04_deseq2_heatmap.R`)
 ```
-# Point R to the class library folder and load required packages
+# Point R to the class library folder and load packages
 .libPaths(c("/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/R"))
 library(DESeq2)
 library(pheatmap)
@@ -53,7 +53,7 @@ mat50 <- assay(vsd)[top50_genes, ]
 mat50 <- mat50 - rowMeans(mat50)
 
 # Open a PNG file, draw a clustered heatmap of those top 50 genes across all 6 samples and save
-png("06_top50_heatmap.png", width = 1800, height = 3200, res = 300)
+png("06_top50_heatmap.png", width = 1800, height = 2200, res = 300)
 pheatmap(mat50, cluster_rows = TRUE, show_rownames = TRUE, cluster_cols = TRUE,
          main = "Top 50 Significant Cold-Responsive Genes (VST)")
 dev.off()
@@ -62,7 +62,8 @@ dev.off()
 Just like the experimental design, the samples split cleanly into two groups. All three 3h cold-stressed replicates (Col_3h_rep1–3) cluster on the left. All three 0h controls (Col_0h_rep1–3) cluster on the right. Almost every gene in the top 50 (49 out of 50) is strongly upregulated after 3 hours of cold stress. For example, CBF2 (AT4G25470) and COR47 (AT1G20440) are upregulated while only one gene (AT1G04770) is downregulated.
 
 ![alt](url)
-<img width="1800" height="2200" alt="06_top50_heatmap" src="https://github.com/user-attachments/assets/111fedc8-317a-445d-841f-2948fee0d370" />
+<img width="1800" height="2200" alt="06_top50_heatmap" src="https://github.com/user-attachments/assets/a09e2854-fecb-41b3-a3a8-eb72a34bb05a" />
+
 
 **Interpretation Notes:**
 Samples group together by treatment. All 3h cold reps cluster together on the left and all 0h control reps cluster together on the right. The cold treatment is what caused the changes in expression of the genes, not random differences between reps.
@@ -71,4 +72,5 @@ Samples group together by treatment. All 3h cold reps cluster together on the le
 
 AT1G04770 gene seen at the very top looks like an outlier because it drops from a higher expression at 0h to lower expression at 3h. This is most likely due to sorting by p-value so the top 50 list grabbed 49 genes that turned on and then this single gene that turned off putting it on its own branch with opposite colors.
 
-
+## Paths
+* **Clustered Heatmap:** /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/06_top50_heatmap.png
