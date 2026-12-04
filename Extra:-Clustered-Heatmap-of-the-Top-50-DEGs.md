@@ -10,6 +10,6 @@ Samples group together by treatment. All 3h cold reps cluster together on the le
 
 49/50 genes jump from low expression at 0h (blue) to high expression after 3 hrs of the cold treatment (orange/red), including two known cold stress response genes CBF2 (AT4G25470) and COR47 (AT1G20440).
 
-AT1G04770 gene seen at the very top looks like an outlier. It drops from a higher expression at 0h to lower expression at 3h. This is most likely due to sorting by p-value so the top 50 list grabbed 49 genes that turned on and then this single gene that turned off, putting it on its own branch with opposite colors
+AT1G04770 gene seen at the very top looks like an outlier because it drops from a higher expression at 0h to lower expression at 3h. This is most likely due to sorting by p-value so the top 50 list grabbed 49 genes that turned on and then this single gene that turned off putting it on its own branch with opposite colors.
 
 
