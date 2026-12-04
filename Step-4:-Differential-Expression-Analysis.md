@@ -212,21 +212,13 @@ Run this in local terminal when R script finishes running:
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/*.png .
 ```
 
-### Plots and Tables
-
-PCA Plot:
+### Part 3: Plots and Tables
 
 ![alt](url)
-<img width="1800" height="1500" alt="02_PCA_plot" src="https://github.com/user-attachments/assets/e226a516-1a10-4bea-84d0-0beb32230152" />
-
-
-
-Volcano Plot:
+<img width="1800" height="1500" alt="02_PCA_plot" src="https://github.com/user-attachments/assets/45b87f8b-ce7c-46e2-955a-f30d176b1c5c" />
 
 ![alt](url)
-<img width="2400" height="2100" alt="04_volcano_plot" src="https://github.com/user-attachments/assets/3a8b7b8a-bd39-4339-8662-5dfbe761f133" />
-
-
+<img width="2400" height="2100" alt="04_volcano_plot" src="https://github.com/user-attachments/assets/a9488973-bbb7-4cc8-87e5-bf176880b873" />
 
 
 
