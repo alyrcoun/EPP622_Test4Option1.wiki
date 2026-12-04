@@ -21,48 +21,74 @@ cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2
 ```
 
 
-### Part 2
-Run this R Script (`04_deseq2.R`)
+### Part 2: R Script
+Run this R Script in R (`04_deseq2.R`)
 ```
-# 2. Confirm and set your working directory
+# Tell R where to find all the packages
+.libPaths(c("/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/R"))
+
+# Load the R packages needed for cleaning up data, DESeq2 stats, heatmaps, volcano plots, and general plotting
+library(tidyverse)
+library(tximport)
+library(GenomicFeatures)
+library(txdbmaker)
+library(pheatmap)
+library(DESeq2)
+library(apeglm)
+library(EnhancedVolcano)
+library(ggpubr)
+library(pheatmap)
+
+# Set the active working directory in R and print it to the R console (double-checking correct location)
 setwd("/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2")
 getwd()
 
 ################################################################################
-# 3. Load featureCounts files and build the count matrix + sample metadata
+# PART 1: Load featureCounts files and build the count table + sample metadata
 ################################################################################
 
-# Find all 6 count files in ../03_featureCounts (matches *..counts.txt)
+# Search the 03_featureCounts folder and make a list of all 6 file paths ending in ".counts.txt"
 count_files <- list.files("../03_featureCounts", pattern = "\\.counts\\.txt$",
                           full.names = TRUE)
+
+# Print the 6 file paths to confirm R found all of your sample files
 count_files
 
-# Strip folder path and "..counts.txt" so sample names are clean (e.g., "Col_0h_rep1")
+# Strip off the folder path and the "..counts.txt" ending so only clean sample names remain (e.g., "Col_0h_rep1")
 sample_names <- gsub("\\.+counts\\.txt$", "", basename(count_files))
+
+# Print the 6 clean sample names to verify they look right
 sample_names
 
-# Read only the count column (last column) from each sample's file
+# Loop through each of the 6 files, skip the '#' header line, and grab ONLY the last column (the read counts)
 count_list <- lapply(count_files, function(f) {
   tab <- read.table(f, header = TRUE, sep = "\t", row.names = 1,
                     comment.char = "#", check.names = FALSE)
   tab[[ncol(tab)]]
 })
 
-# Combine into one gene-by-sample table and add gene IDs as row names
+# Stitch those 6 separate columns of numbers side-by-side into a single table (data frame)
 count_matrix <- as.data.frame(count_list)
+
+# Label the 6 columns of your new table with your clean sample names
 colnames(count_matrix) <- sample_names
+
+# Read the gene IDs from the first file and assign them as the row names of your count table
 rownames(count_matrix) <- rownames(read.table(count_files[1], header = TRUE, sep = "\t",
                                               row.names = 1, comment.char = "#",
                                               check.names = FALSE))
 
-# Ensure all counts are integers for DESeq2
+# Force every number in the table to be a whole integer (DESeq2 requires whole integers, not decimals)
 count_matrix[] <- lapply(count_matrix, as.integer)
+
+# Preview the first 6 rows of your combined gene count table to make sure it looks clean
 head(count_matrix)
 
-# Save combined raw counts matrix
+# Save the combined raw count table to a CSV file in your 04_deseq2 folder
 write.csv(count_matrix, file = "combined_counts_matrix.csv")
 
-# Build metadata table directly from sample names ("0h" = reference control, "3h" = cold stress)
+# Build a metadata table linking each sample name to its timepoint ("0h" or "3h") and replicate number ("1", "2", or "3")
+# Setting levels = c("0h", "3h") tells DESeq2 that "0h" is the baseline control group
 samples <- data.frame(
   sample_id = sample_names,
   time      = factor(sub("^Col_(0h|3h)_rep[0-9]+$", "\\1", sample_names), levels = c("0h", "3h")),
@@ -70,63 +96,76 @@ samples <- data.frame(
   row.names = sample_names
 )
 
-# Sanity check: metadata rows must match count matrix columns
+# Safety check: crash immediately if the sample names in your metadata don't match the column order of your count table
 stopifnot(all(samples$sample_id == colnames(count_matrix)))
+
+# Print the metadata table so you can visually verify that 0h and 3h are labeled properly
 samples
 
 ################################################################################
-# 4. Run DESeq2 Differential Expression (3h Cold vs. 0h Control)
+# PART 2: Run DESeq2 Differential Expression (3h Cold Stress vs. 0h Control)
 ################################################################################
 
+# Package your count table, sample metadata, and experimental formula (~ time) into a single DESeq2 object
 dds <- DESeqDataSetFromMatrix(
   countData = count_matrix,
   colData   = samples,
   design    = ~ time
 )
 
+# Run the main DESeq2 statistical pipeline (normalizes for sequencing depth, estimates gene variability, and tests for differences)
 dds <- DESeq(dds)
 
-# Explicit contrast: 3h Cold Stress relative to 0h Control (alpha = 0.05)
+# Extract the comparison of "3h" cold stress relative to "0h" control using a false discovery rate cutoff of 0.05
 res <- results(dds, alpha = 0.05, contrast = c("time", "3h", "0h"))
+
+# Print a high-level summary showing how many genes went up, went down, or had too few reads
 summary(res)
 
-# Order all genes by smallest adjusted p-value (padj), then largest fold change
+# Sort all genes from most statistically significant (smallest padj) to least significant, breaking ties by biggest fold change
 res_ord <- as.data.frame(res[order(res$padj, -abs(res$log2FoldChange)), ])
+
+# Save the complete, sorted table of all genes to a CSV file
 write.csv(res_ord, file = "star_featurecounts_results.csv")
 
-# Filter for significant DEGs (padj < 0.05 and |log2FoldChange| > 1) and save
+# Filter the sorted table down to ONLY statistically significant genes (padj < 0.05) with at least a 2-fold change (|log2FC| > 1)
 res_sig <- res_ord %>%
   filter(!is.na(padj), padj < 0.05, abs(log2FoldChange) > 1)
+
+# Save that filtered list of significant genes to its own CSV file
 write.csv(res_sig, file = "star_featurecounts_sig_results.csv")
 
+# Print the exact counts of total, upregulated, and downregulated significant genes to the console
 cat("Significant DEGs (padj < 0.05 & |log2FC| > 1):", nrow(res_sig), "\n")
 cat("Upregulated at 3h cold:", sum(res_sig$log2FoldChange > 1), "\n")
 cat("Downregulated at 3h cold:", sum(res_sig$log2FoldChange < -1), "\n")
 
 ################################################################################
-# 5. Generate & Save Required Diagnostic & Result Plots
+# PART 3: Generate & Save Diagnostic and Result Plots
 ################################################################################
 
-# Variance-stabilizing transformation (VST) for visualization
+# Transform the raw counts onto a stabilized log-like scale so highly expressed genes don't dominate the plots
 vsd <- vst(dds)
 
-# Plot A: Dispersion Estimates
+# Open a high-res PNG file, draw the DESeq2 gene dispersion plot (checks model fit), and close/save the file
 png("01_dispersion_plot.png", width = 1800, height = 1500, res = 300)
 plotDispEsts(dds, main = "DESeq2 Dispersion Estimates")
 dev.off()
 
-# Plot B: PCA Plot (checks sample clustering by treatment)
+# Build a PCA plot using the top 500 most variable genes to see if 0h and 3h replicates cluster separately
 pca_plot <- plotPCA(vsd, intgroup = "time") +
   theme_bw() +
   ggtitle("PCA: Arabidopsis Col-0 Cold Stress (0h vs 3h)")
+
+# Save the PCA plot as a high-res PNG image
 ggsave("02_PCA_plot.png", pca_plot, width = 6, height = 5, dpi = 300)
 
-# Plot C: MA Plot
+# Open a PNG file, draw an MA plot (shows fold change vs. average expression; blue dots = significant), and save it
 png("03_MA_plot.png", width = 1800, height = 1500, res = 300)
 plotMA(res, ylim = c(-12, 12), main = "MA Plot: 3h Cold vs. 0h Control (alpha = 0.05)")
 dev.off()
 
-# Plot D: Volcano Plot
+# Build a Volcano plot plotting statistical significance (-log10 padj) against magnitude of change (log2FoldChange)
 volcano_plot <- EnhancedVolcano(
   res_ord,
   x = "log2FoldChange",
@@ -137,27 +176,36 @@ volcano_plot <- EnhancedVolcano(
   title = "3h Cold Stress vs. 0h Control",
   subtitle = "Thresholds: padj < 0.05, |log2FoldChange| > 1"
 )
+
+# Save the Volcano plot as a high-res PNG image
 ggsave("04_volcano_plot.png", volcano_plot, width = 8, height = 7, dpi = 300)
 
-# Plot E: Single-gene normalized counts plot for CBF3 (AT4G25480)
+# Open a PNG file, plot normalized read counts for one famous cold-response gene (CBF3 / AT4G25480) across samples, and save it
 png("05_CBF3_counts_plot.png", width = 1600, height = 1400, res = 300)
 plotCounts(dds, gene = "gene-AT4G25480", intgroup = "time", main = "CBF3 (AT4G25480) Normalized Counts")
 dev.off()
 
-# Plot F: Heatmap of Top 20 Significant DEGs (by padj and |log2FoldChange|)
+# Grab the gene IDs of the top 20 most significant genes
 top20_genes <- rownames(res_sig)[1:20]
+
+# Pull their transformed expression values and subtract each gene's average so colors show relative high vs. low expression
 mat <- assay(vsd)[top20_genes, ]
 mat <- mat - rowMeans(mat)
+
+# Open a PNG file, draw a clustered heatmap of those top 20 genes across all 6 samples, and save it
 png("06_top20_heatmap.png", width = 1800, height = 2200, res = 300)
 pheatmap(mat, cluster_rows = TRUE, show_rownames = TRUE, cluster_cols = TRUE,
          main = "Top 20 Significant Cold-Responsive Genes (VST)")
 dev.off()
 
 ################################################################################
-# 6. Helper for Reflection Question 1: Check COR & CBF Genes in Top 200 DEGs
+# PART 4: Check COR & CBF Cold-Response Genes in Top 200 DEGs (Reflection Q1)
 ################################################################################
 
+# Take the top 200 most significant genes from your sorted results table
 top200 <- head(res_ord, 200)
+
+# Define a list of known Arabidopsis cold-regulated (COR) and CBF transcription factor gene IDs
 cor_cbf_ids <- c(
   "gene-AT4G25490", # CBF1
   "gene-AT4G25470", # CBF2
@@ -172,6 +220,11 @@ cor_cbf_ids <- c(
   "gene-AT5G15970"  # COR6.6 / KIN2
 )
 
+# Filter your top 200 genes to pull out any matching COR or CBF genes
 cor_cbf_hits <- top200[rownames(top200) %in% cor_cbf_ids, ]
+
+# Print those matching COR/CBF rows to the console so you can read their log2FoldChange and padj values
 print(cor_cbf_hits)
+
+# Save those COR/CBF results to a separate CSV file for easy reference
 write.csv(cor_cbf_hits, file = "top200_COR_CBF_genes.csv")
