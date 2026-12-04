@@ -90,7 +90,7 @@ scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/r
 ```
 File path after `scp` to my laptop:
 ```
-/mnt/c/Users/alyrcoun/epp_622/test4/multiqc_report.html
+/mnt/c/Users/alyrcoun/epp_622/test4/01_multiqc_report.html
 ```
 
 
@@ -259,7 +259,25 @@ Save, exit nano, submit, and check queue:
 sbatch samtools_stats.qsh
 squeue -u alyrcoun
 ```
-Combine the STAR logs and `samtools stats` in this folder into one MultiQC report
+Ran for ~ 8 minutes total
+
+Combine the STAR logs and `samtools stats` in this folder into one MultiQC report. 
 ```
 multiqc .
+
+# Once done, secure copy the files to your laptop and view the results
 ```
+# Open a new terminal to transfer the `.html` files from the cluster to your local directory
+scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/*.html .
+# Copy the multiqc report
+scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/multiqc_report.html .
+# File path after copying to laptop
+/mnt/c/Users/alyrcoun/epp_622/test4/02_multiqc_report.html
+```
+#### MultiQC Results Summary
+All samples aligned cleanly with 0.00% error rates.
+Nearly every read matched the Arabidopsis genome, and 97.3%–97.5% mapped to one single, exact gene location. Only ~1.1% mapped to multiple places (usually repetitive DNA or gene families), and only ~1.5% didn't map at all. For RNA-Seq, anything above 80–85% unique alignment is great—97%+ is textbook quality.
+
+### Step 3: Count Reads per Gene
+
+Use `featureCounts` to count how many reads landed on each gene
