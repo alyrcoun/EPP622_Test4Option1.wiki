@@ -166,11 +166,13 @@ Alignment & Mapping Summary Table (`STAR` + `Samtools MultiQC`)
 | `Col_3h_rep2` | Cold Stress (3h, 4°C) | 28.5 M | 56.1 M | 100.0% | 98.5% | 97.5% | 1.0% | 1.5% | 288.5 bp | 26.5 M | 0.2% |
 | `Col_3h_rep3` | Cold Stress (3h, 4°C) | 25.1 M | 49.3 M | 100.0% | 98.4% | 97.3% | 1.1% | 1.6% | 287.5 bp | 23.0 M | 0.2% |
 
-### Mapping QC Evaluation (Notes for Reflection Question 2)
-* **High Unique Mapping:** Across all six samples, **97.3%–97.5%** of read pairs aligned uniquely to a single locus in the *Arabidopsis* TAIR10.1 genome, with **100.0%** of mapped pairs aligning in proper orientation and an insert size distribution peaking cleanly at ~190–200 bp.
-* **Low Multimapping & Unmapped Fractions:** Only **1.0%–1.1%** of reads mapped to multiple loci (typical of conserved gene families or repetitive sequences) and **1.5%–1.6%** failed to map, with a negligible mismatch rate (**0.1%–0.2%**).
-* **No Red Flags:** Because unique mapping far exceeds the standard RNA-Seq quality benchmark (>80–85%), mismatch rates are <0.5%, and high numbers of reads span annotated splice junctions (23.0–26.5 M per sample), there is no evidence of genomic DNA contamination, sample swaps, or poor sequencing quality.
+### Mapping QC Summary
+* **Depth & Unique Mapping:** Each sample generated 24.9–28.5 M read pairs (48.9–56.1 M individual reads in `samtools stats`). Overall alignment was 98.4%–98.5%, with **97.3%–97.5% mapping uniquely** to a single location in the TAIR10.1 genome. This is a great result as its well above standard RNA-Seq benchmarks (>80–85%).
+* **Low Error & Multimapping:** Only 1.0%–1.1% of reads multimapped which could be due to repeats. Only 1.5%–1.6% were unmapped and there were extremely low mismatch/error rates (0.1%–0.2% in STAR; 0.00% in Samtools).
+* **Pairing & Splicing:** 100.0% of mapped pairs aligned in the right orientations. Insert sizes peaked around ~190–200 bp. Around 23.0–26.5 M reads per sample crossed annotated splice junctions which tells us there was no genomic DNA contaminations in mRNA sequencing.
 
+### Reflection for Question 2 
+Across all six samples, 97.3%–97.5% of read pairs mapped uniquely to the *Arabidopsis* TAIR10.1 reference genome, while only 1.0%–1.1% multimapped and 1.5%–1.6% remained unmapped. None of these numbers are red flags. In a typical RNA-Seq experiment, unique alignment rates above 80–85% indicate a clean run, and high unmapped or multimapping rates would point to issues like cross-species contamination, adapter carryover, or poor sequencing quality. Here, the low mismatch rate (0.1%–0.2%), 100.0% proper pairing, and 23.0–26.5 M spliced reads per sample confirm high-quality mRNA libraries with no signs of genomic DNA contamination or sample mix-ups.
 
 
 ### Input & Output Paths
