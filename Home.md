@@ -167,7 +167,7 @@ squeue -u alyrcoun
 This job took about 2 minutes.
 
 
-#### Part 2: Aligning reads of each sample to the index
+#### Part 2: Align each sample's reads to the index. This can use up a lot of memory so request 64Gb.
 ```
 # Write a nano script for this job
 nano star.qsh
@@ -187,10 +187,10 @@ nano star.qsh
 eval "$(conda shell.bash hook)"
 conda activate rnaseq
 
-# Run star on each of the sequence sets
+# Go through each sample's read 1 file
 for R1 in /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/raw/*1.fastq.gz
 do
-    # Get R2 name by switching the _1 with _2, retaining the full path
+    # Swap _1.fastq for _2.fastq to find the matching read 2 file
     R2="${R1/_1.fastq/_2.fastq}"
 
     # Build a short sample name.
@@ -200,7 +200,8 @@ do
     SAMPLE="${SAMPLE%_1.fastq.gz}"
 
     echo "$R1 $R2 $SAMPLE"
-
+    
+    $ Line up the paired reads against the genome index and save sorted BAM file
     STAR \
      --genomeDir ./star_index \
      --readFilesIn $R1 $R2 \
@@ -209,21 +210,53 @@ do
      --outSAMtype BAM SortedByCoordinate \
      --runThreadN 8 \
      --outTmpDir ./tmp_${SAMPLE}
-   
-    # Index BAMs and generate samtools stats
-# Combine STAR Log.final.out and samtools stats into one MultiQC report
-multiqc . -o ./multiqc_mapping
-
 done
 ```
- Now it's time for mapping!  generate `samtools stats` and `MultiQC` 
-Save, exit, and submit:
+Save, exit nano, submit, and check queue:
 ```
 sbatch star.qsh
-# Check the queue
 squeue - u alyrcoun
 ```
 This ended up taking about 40 minutes.
 
-Once that's finished running, map stats per sample in *.Log.final.out and count stats in *.ReadsPerGene.out.tab. using  
+
+#### Part 3: Check mapping statistics with `samtools stats` and generate `MultiQC` report
+Pro tip: Make sure `samtools` is downloaded into the conda `rnaseq` environment
+If not, install:
 ```
+conda install -c bioconda samtools
+```
+```
+# Write a nano script for this job
+nano samtools_stats.qsh
+#!/bin/bash
+#SBATCH --job-name=samtools_stats
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=4
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=01:00:00
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=alyrcoun@utk.edu
+
+# Activate conda environment
+eval "$(conda shell.bash hook)"
+conda activate rnaseq
+
+# Go through each sorted BAM file created by STAR
+for BAM in *.Aligned.sortedByCoord.out.bam
+do
+    # Get the sample name by removing .Aligned.sortedByCoord.out.bam from the end
+    SAMPLE="${BAM%.Aligned.sortedByCoord.out.bam}"
+
+    # Save mapping stats for each sample to a text file
+    samtools stats "$BAM" > "${SAMPLE}.stats.txt"
+done
+```
+Save, exit nano, submit, and check queue:
+```
+sbatch samtools_stats.qsh
+squeue -u alyrcoun
+```
+
