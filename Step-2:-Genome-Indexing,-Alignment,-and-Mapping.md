@@ -152,7 +152,7 @@ scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/t
 
 # Copy the multiqc report
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/multiqc_report.html .
-
+```
 
 ### Results, Summary, & Evaluation
 Alignment & Mapping Summary Table (`STAR` + `Samtools MultiQC`)
