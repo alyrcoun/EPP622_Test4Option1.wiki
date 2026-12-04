@@ -37,7 +37,6 @@ library(DESeq2)
 library(apeglm)
 library(EnhancedVolcano)
 library(ggpubr)
-library(pheatmap)
 
 # Set the active working directory in R and print it to the R console (double-checking correct location)
 setwd("/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2")
@@ -135,26 +134,26 @@ cat("Downregulated at 3h cold:", sum(res_sig$log2FoldChange < -1), "\n")
 # Variance-stabilizing transformation (VST)
 # Transform raw counts onto a stabilized log-like scale so highly expressed genes don't influence the plots
 vsd <- vst(dds)
------------------------------------------------------------------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------------------------------------------------------------------
 # Plot A: Dispersion Estimates
 # Open a PNG file, draw the DESeq2 gene dispersion plot to check model fit, then close/save the file
 png("01_dispersion_plot.png", width = 1800, height = 1500, res = 300)
 plotDispEsts(dds, main = "DESeq2 Dispersion Estimates")
 dev.off()
------------------------------------------------------------------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------------------------------------------------------------------
 # Plot B: PCA Plot 
 # Checks most variable genes(sample) to see if 0h and 3h replicates cluster separately
 pca_plot <- plotPCA(vsd, intgroup = "time") +
   theme_bw() +
   ggtitle("PCA: Arabidopsis Col-0 Cold Stress (0h vs 3h)")
 ggsave("02_PCA_plot.png", pca_plot, width = 6, height = 5, dpi = 300)
------------------------------------------------------------------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------------------------------------------------------------------
 # Plot C: MA Plot
 # Open a PNG file and draw an MA plot to show fold change vs. average expression (blue dots = significant), and save it
 png("03_MA_plot.png", width = 1800, height = 1500, res = 300)
 plotMA(res, ylim = c(-12, 12), main = "MA Plot: 3h Cold vs. 0h Control (alpha = 0.05)")
 dev.off()
------------------------------------------------------------------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------------------------------------------------------------------
 # Plot D: Volcano Plot
 # Plots statistical significance against magnitude of change (log2FoldChange)
 volcano_plot <- EnhancedVolcano(
@@ -169,13 +168,13 @@ volcano_plot <- EnhancedVolcano(
 )
 # Save the Volcano plot as a high-res PNG image
 ggsave("04_volcano_plot.png", volcano_plot, width = 8, height = 7, dpi = 300)
------------------------------------------------------------------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------------------------------------------------------------------
 # Plot E: CBF3 (AT4G25480) single-gene normalized counts plot
 # Open a PNG file, plot normalized read counts for cold-response gene (CBF3 / AT4G25480) across samples and save 
 png("05_CBF3_counts_plot.png", width = 1600, height = 1400, res = 300)
 plotCounts(dds, gene = "gene-AT4G25480", intgroup = "time", main = "CBF3 (AT4G25480) Normalized Counts")
 dev.off()
-----------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------
 # Plot F: Heatmap of Top 20 Significant DEGs (by padj and |log2FoldChange|)
 # Grab the gene IDs of the top 20 most significant genes
 top20_genes <- rownames(res_sig)[1:20]
@@ -228,7 +227,8 @@ scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/t
 ### Results Summary
 
 PCA Plot:
-
+![alt](url)
 <img width="1800" height="1500" alt="02_PCA_plot" src="https://github.com/user-attachments/assets/e226a516-1a10-4bea-84d0-0beb32230152" />
 
-
+## File Paths:
+* **Working Directory**
