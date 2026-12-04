@@ -175,14 +175,14 @@ Alignment & Mapping Summary Table (`STAR` + `Samtools MultiQC`)
 
 ### Input & Output Paths
 * **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star`
-* **STAR Genome Index:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/star_index` 
+* **STAR Genome Index:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/star_index` 
 * **Sorted BAM Files:**
-  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep1Aligned.sortedByCoord.out.bam`
-  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep2Aligned.sortedByCoord.out.bam`
-  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep3Aligned.sortedByCoord.out.bam`
-  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_3h_rep1Aligned.sortedByCoord.out.bam`
-  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_3h_rep2Aligned.sortedByCoord.out.bam`
-  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_3h_rep3Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep1.Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep2.Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_0h_rep3.Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_3h_rep1.Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_3h_rep2.Aligned.sortedByCoord.out.bam`
+  * `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/Col_3h_rep3.Aligned.sortedByCoord.out.bam`
 * **Samtools Stats Files:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/*.stats.txt`
 * **Alignment MultiQC Report:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/02_star/multiqc_report.html`
 ```
