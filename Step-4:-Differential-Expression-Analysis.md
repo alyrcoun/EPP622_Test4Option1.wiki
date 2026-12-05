@@ -233,6 +233,7 @@ Filtered using `padj < 0.05` and `|log2FoldChange| > 1` (`Col_3h` vs. `Col_0h`):
 | `gene-AT4G25480` | *CBF3* (*DREB1A*) | 12,053.86 | 9.63 | 0.43 | 22.45 | 1.21e-111 | 1.54e-109 |
 
 ### PCA and Volcano Plots
+```
 
 ![alt](url)
 <img width="1800" height="1500" alt="02_PCA_plot" src="https://github.com/user-attachments/assets/45b87f8b-ce7c-46e2-955a-f30d176b1c5c" />
@@ -240,7 +241,8 @@ Filtered using `padj < 0.05` and `|log2FoldChange| > 1` (`Col_3h` vs. `Col_0h`):
 ![alt](url)
 <img width="2400" height="2100" alt="04_volcano_plot" src="https://github.com/user-attachments/assets/a9488973-bbb7-4cc8-87e5-bf176880b873" />
 
-
+```
+**PCA plot** shows samples separating into two distinct clusters along PC1:
 
 ## Paths & Output Files
 * **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2`
