@@ -90,8 +90,7 @@ Col_3h_rep2	56951896	54961394	0	0	0	0	0	0	0	1433007	0	0	407537	0	149958	96.50494
 Col_3h_rep3	50161293	48247435	0	0	0	0	0	0	0	1418732	0	0	362385	0	132741	96.18459197214075
 ```
 
-
-### Summary Table 
+### `featureCounts` Summary Table 
 | Sample ID | Condition | Assigned | Unassigned: Multimapping | Unassigned: No Features | Unassigned: Ambiguity |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | `Col_0h_rep1` | Control (0h, 22°C) | 96.42% | 2.74% | 0.57% | 0.28% |
@@ -101,10 +100,12 @@ Col_3h_rep3	50161293	48247435	0	0	0	0	0	0	0	1418732	0	0	362385	0	132741	96.18459
 | `Col_3h_rep2` | Cold Stress (3h, 4°C) | 96.50% | 2.52% | 0.72% | 0.26% |
 | `Col_3h_rep3` | Cold Stress (3h, 4°C) | 96.18% | 2.83% | 0.72% | 0.26% |
 
-Interpretation Notes:
-~96.2%–96.5% of reads were successfully assigned to genes, which is very high and confirms clean mRNA data
+#### Interpretation Notes aka `What do these numbers mean??`:
+96.18%–96.5% of the mapped reads were successfully assigned to *Arabidopsis* genes which means the mRNA sequencing data is clean and high quality.
 
+All six samples are nearly identical. This is good news as it signals there are no outlier samples that could skew downstream comparisons.
 
+A very small amount of reads (~3.5-3.8%) were uassigned because they mapped to multiple places or were outside annotated gene boundaries. This happens frequently with RNASeq on plants.
 
 ## Paths & Output Files
 * **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/03_featureCounts`
