@@ -212,7 +212,27 @@ Run this in local terminal when R script finishes running:
 scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/*.png .
 ```
 
-### Part 3: Plots and Tables
+## Outputs/Results
+
+### DESeq2 Differential Expression Summary
+Filtered using `padj < 0.05` and `|log2FoldChange| > 1` (`Col_3h` vs. `Col_0h`):
+
+| Category | Filter Criteria | Gene Count |
+| :--- | :--- | :---: |
+| **Total Significant DEGs** | `padj < 0.05` & `\|log2FoldChange\| > 1` | 1,553 |
+| **Upregulated in Cold (`Col_3h`)** | `padj < 0.05` & `log2FoldChange > 1` | 1,119 |
+| **Downregulated in Cold (`Col_3h`)** | `padj < 0.05` & `log2FoldChange < -1` | 434 |
+
+### Key Cold-Response (*COR* / *CBF*) Genes in Top 200 DEGs
+
+| Gene ID | Common Name | `baseMean` | `log2FoldChange` | `lfcSE` | `stat` | `pvalue` | `padj` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `gene-AT4G25470` | *CBF2* (*DREB1C*) | 16,302.83 | 9.49 | 0.23 | 41.63 | 0.00 | 0.00 |
+| `gene-AT1G20440` | *COR47* | 30,396.30 | 2.22 | 0.06 | 38.51 | 0.00 | 0.00 |
+| `gene-AT5G52310` | *COR78* (*RD29A*) | 8,977.30 | 1.86 | 0.08 | 22.76 | 1.03e-114 | 1.36e-112 |
+| `gene-AT4G25480` | *CBF3* (*DREB1A*) | 12,053.86 | 9.63 | 0.43 | 22.45 | 1.21e-111 | 1.54e-109 |
+
+### PCA and Volcano Plots
 
 ![alt](url)
 <img width="1800" height="1500" alt="02_PCA_plot" src="https://github.com/user-attachments/assets/45b87f8b-ce7c-46e2-955a-f30d176b1c5c" />
@@ -225,5 +245,9 @@ scp alyrcoun@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/t
 ## Paths & Output Files
 * **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2`
 * **Combined Counts Matrix:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/combined_counts_matrix.csv`
-* **Full DE Results Table:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/star_featurecounts_results.csv`
-* **Significant DE Results Table:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/star_featurecounts_sig_results.csv`
+* **Full DEG Results Table:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/star_featurecounts_results.csv`
+* **Significant DEGs Results Table:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/star_featurecounts_sig_results.csv`
+* **Diagnostic & Result Plots:**
+  * PCA Plot: `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/02_PCA_plot.png`
+  * Volcano Plot: `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test4/rnaseq/04_deseq2/04_volcano_plot.png`
+ 
